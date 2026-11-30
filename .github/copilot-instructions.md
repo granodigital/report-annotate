@@ -13,7 +13,7 @@ it is generated from.
 
 | Path                 | Description                                              |
 | -------------------- | -------------------------------------------------------- |
-| `__fixtures__/`      | Unit Test Fixtures                                       |
+| `fixtures/`          | Unit Test Fixtures                                       |
 | `__tests__/`         | Unit Tests                                               |
 | `.devcontainer/`     | Development Container Configuration                      |
 | `.github/`           | GitHub Configuration                                     |
@@ -55,7 +55,7 @@ npm run test
 ```
 
 Unit tests should exist in the `__tests__` directory. They are powered by
-`jest`. Fixtures should be placed in the `__fixtures__` directory.
+`jest`. Fixtures should be placed in the `fixtures` directory.
 
 ## Bundling
 
