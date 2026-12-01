@@ -2,7 +2,7 @@
 
 # Changelog
 
-## [Unreleased]
+## [3.4.1] - 2026-12-01
 
 ### Fixed
 
@@ -12,7 +12,7 @@
 - `reports` patterns after a comma and a space (`junit|a.xml, b.xml`) were
   ignored. Each pattern is now trimmed, and commas inside braces stay in the
   pattern (`junit|reports/{a,b}.xml`).
-- The README example for `ignore` used one comma-separated line, which the
+- The readme example for `ignore` used one comma-separated line, which the
   action read as one pattern. It now shows one pattern per line.
 
 ### Changed
