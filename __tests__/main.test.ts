@@ -207,6 +207,40 @@ describe('action', () => {
 		expect(setOutputMock).toHaveBeenCalledWith('total', 0);
 	});
 
+	it('should find every pattern in a comma-separated list with spaces', async () => {
+		testInputs.reports = [
+			'junit-eslint|fixtures/junit-eslint.xml, fixtures/junit-eslint-mixed.xml',
+		];
+		await main.run();
+		expect(infoMock).toHaveBeenCalledWith('Found 2 report(s) for junit-eslint');
+	});
+
+	it('should keep commas inside braces in a report pattern', async () => {
+		testInputs.reports = [
+			'junit-eslint|fixtures/{junit-eslint,junit-eslint-mixed}.xml',
+		];
+		await main.run();
+		expect(infoMock).toHaveBeenCalledWith('Found 2 report(s) for junit-eslint');
+	});
+
+	it('should apply custom ignore patterns to wildcard report patterns', async () => {
+		testInputs.reports = ['junit-eslint|fixtures/junit-*.xml'];
+		testInputs.ignore = [
+			'fixtures/junit-eslint-mixed.xml',
+			'fixtures/junit-{generic,jest,many-errors}.xml',
+		];
+		await main.run();
+		expect(infoMock).toHaveBeenCalledWith('Found 1 report(s) for junit-eslint');
+	});
+
+	it('should split report patterns on top-level commas only', () => {
+		expect(main.splitPatterns('a.xml, b/*.xml,{c,d}.xml,, ')).toEqual([
+			'a.xml',
+			'b/*.xml',
+			'{c,d}.xml',
+		]);
+	});
+
 	it('should post a PR warning instead of all-clear if no reports are found', async () => {
 		(github.context as MutableContext).payload = {
 			pull_request: { number: 123, head: { sha: 'abc123' } },

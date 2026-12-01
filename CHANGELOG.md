@@ -2,16 +2,35 @@
 
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Security: update `@xmldom/xmldom`, `glob`, `undici` and `brace-expansion` to
+  correct 29 CVEs. `glob` is imported from `glob/raw`, so `dist/` uses the
+  `minimatch` and `brace-expansion` versions from the lockfile.
+- `reports` patterns after a comma and a space (`junit|a.xml, b.xml`) were
+  ignored. Each pattern is now trimmed, and commas inside braces stay in the
+  pattern (`junit|reports/{a,b}.xml`).
+- The README example for `ignore` used one comma-separated line, which the
+  action read as one pattern. It now shows one pattern per line.
+
+### Changed
+
+- `glob` 14 uses `minimatch` 11, which matches negated extglobs as Bash does.
+  `!(x)*` in `reports` or `ignore` can now match more files: `!(junit)*` also
+  matches `junit.xml`.
+
 ## [3.4.0] - 2026-07-31
 
 ### Added
 
-- `comment-scope` input: scope key telling a step's PR comments apart from
-  other report-annotate steps on the same PR (defaults to `<workflow>/<job>`).
-  Each scope now manages its own summary comment instead of minimizing the
-  others' — fixes a green test run declaring "all clear" over a red lint
-  comment. Comments without a scope marker (pre-3.4.0) are adopted by
-  whichever scope sees them first.
+- `comment-scope` input: scope key telling a step's PR comments apart from other
+  report-annotate steps on the same PR (defaults to `<workflow>/<job>`). Each
+  scope now manages its own summary comment instead of minimizing the others' —
+  fixes a green test run declaring "all clear" over a red lint comment. Comments
+  without a scope marker (pre-3.4.0) are adopted by whichever scope sees them
+  first.
 
 ### Changed
 
@@ -20,8 +39,8 @@
 
 ### Fixed
 
-- Cleanup verification: the token grep after unset catches a config key that
-  has drifted from the written one
+- Cleanup verification: the token grep after unset catches a config key that has
+  drifted from the written one
 - Bumped `brace-expansion` to patch a transitive Trivy CVE (CVE-2026-14257)
 
 ## [3.3.5] - 2026-07-21

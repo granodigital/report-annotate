@@ -32,7 +32,10 @@ steps:
         junit|reports/junit-generic.xml
         junit-eslint|reports/*-eslint.xml
         junit-jest|reports/junit-jest.xml
-      ignore: node_modules/**,dist/** # Ignore patterns for the report search (default).
+      # Ignore patterns for the report search, one per line (default).
+      ignore: |
+        node_modules/**
+        dist/**
 
    - name: Annotations created
       if: always()
@@ -48,7 +51,7 @@ steps:
 | Name                    | Description                                                                                                                                                                                                | Default                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | `reports`               | Reports to annotate: `"format\|glob1, glob2, ..."` E.g.: `"junit-eslint\|junit/lint.xml"`                                                                                                                  | `["junit\|junit/*.xml"]`         |
-| `ignore`                | Ignore files from report search: `"[glob1, glob2...]"`                                                                                                                                                     | `['node_modules/**', 'dist/**']` |
+| `ignore`                | Ignore files from report search, one glob per line                                                                                                                                                         | `['node_modules/**', 'dist/**']` |
 | `max-annotations`       | Maximum number of annotations per type (error/warning/notice). GitHub Actions limits annotations to 10 per type per step.                                                                                  | `10`                             |
 | `custom-matchers`       | Custom matchers to use for parsing reports in JSON format: `{ "matcher-name": ReportMatcher }` See ./src/matchers for examples                                                                             |                                  |
 | `always-comment-errors` | When true, all errors are always included in the PR comment body regardless of annotation limits or diff membership                                                                                        | `true`                           |

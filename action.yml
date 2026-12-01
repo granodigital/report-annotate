@@ -15,7 +15,7 @@ inputs:
       junit|junit/*.xml
   ignore:
     description: |-
-      Ignore files from report search: "[glob1, glob2...]"
+      Ignore files from report search, one glob per line.
     default: |
       node_modules/**
       dist/**
