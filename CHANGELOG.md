@@ -2,6 +2,25 @@
 
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Security: update `@xmldom/xmldom`, `glob`, `undici` and `brace-expansion` to
+  correct 29 CVEs. `glob` is imported from `glob/raw`, so `dist/` uses the
+  `minimatch` and `brace-expansion` versions from the lockfile.
+- `reports` patterns after a comma and a space (`junit|a.xml, b.xml`) were
+  ignored. Each pattern is now trimmed, and commas inside braces stay in the
+  pattern (`junit|reports/{a,b}.xml`).
+- The README example for `ignore` used one comma-separated line, which the
+  action read as one pattern. It now shows one pattern per line.
+
+### Changed
+
+- `glob` 14 uses `minimatch` 11, which matches negated extglobs as Bash does.
+  `!(x)*` in `reports` or `ignore` can now match more files: `!(junit)*` also
+  matches `junit.xml`.
+
 ## [3.4.0] - 2026-07-31
 
 ### Added
