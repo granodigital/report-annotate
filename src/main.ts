@@ -4,7 +4,9 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { glob } from 'glob';
+// glob/raw bundles the lockfile's minimatch and brace-expansion. The default entry
+// ships its own minified copies, so a lockfile bump would not reach dist/.
+import { glob } from 'glob/raw';
 import { junitEslintMatcher } from './matchers/junit-eslint.js';
 import { DOMParser } from '@xmldom/xmldom';
 import {
@@ -139,7 +141,7 @@ async function findReportFiles(
 			);
 		}
 		const [matcher, patternsStr] = parts;
-		return { matcher, patterns: patternsStr.split(',') };
+		return { matcher, patterns: splitPatterns(patternsStr) };
 	});
 	const reportFiles = new Map<string, Set<string>>();
 	for (const { matcher, patterns } of reportMatcherPatterns) {
@@ -990,6 +992,28 @@ export function generateBlobAnnotationSection(
 	}
 	section += '\n</details>\n\n';
 	return section;
+}
+
+/**
+ * Split a comma-separated pattern list. Commas inside braces belong to the
+ * pattern (`reports/{a,b}.xml`). Each pattern is trimmed, so `a, b` works.
+ */
+export function splitPatterns(patternsStr: string): string[] {
+	const patterns: string[] = [];
+	let depth = 0;
+	let current = '';
+	for (const char of patternsStr) {
+		if (char === '{') depth++;
+		else if (char === '}' && depth > 0) depth--;
+		if (char === ',' && depth === 0) {
+			patterns.push(current);
+			current = '';
+		} else {
+			current += char;
+		}
+	}
+	patterns.push(current);
+	return patterns.map(p => p.trim()).filter(p => p !== '');
 }
 
 /** Find files using the given glob patterns. */
